@@ -1,0 +1,1352 @@
+/* 1. Скидання базових стилів (Reset) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    cursor: url('image/carrot-pointer.png'), auto;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6; /* Світлий мінімалістичний фон */
+    min-height: 100vh;
+}
+
+/* 2. Стилі для Хедера */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    
+    
+    /* Тонка, ледь помітна лінія знизу хедера */
+    
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto; /* Центруємо вміст хедера по центру екрана */
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between; /* Бренд ліворуч, навігація праворуч */
+    align-items: center;
+}
+
+/* Логотип / Бренд */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff; /* Змінено на білий */
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo-x-img {
+    height: 1.1em;       /* Картинка автоматично підлаштовується під висоту твого тексту */
+    width: auto;         /* Зберігає пропорції логотипа, щоб він не сплюснувся */
+    margin-left: 1px;    /* Легкий повітряний відступ від літери 'u' */
+
+}
+
+/* Навігація */
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 32px; /* Відступи між пунктами меню */
+}
+
+.nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: #cccccc; /* Світло-сірий у спокійному стані */
+    text-decoration: none;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.2s ease;
+}
+/* Ефект при наведенні (Hover) */
+.nav-link:hover {
+    color: #ffffff; /* Яскраво-білий при наведенні */
+}
+
+/* Лінія підкреслення, яка плавно з'являється зліва направо при наведенні */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #00ccff; /* Неонове підкреслення під стиль сайту */
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* 3. Адаптивність (Responsive) для мобільних екранів */
+@media (max-width: 768px) {
+    .header-container {
+        padding: 16px;
+    }
+    
+    .nav-list {
+        gap: 16px; /* Зменшуємо відступи між посиланнями на смартфонах */
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================================
+   Стилі для Головної секції (Hero Section)
+   ========================================================================== */
+
+.hero {
+    padding-top: 140px; 
+    padding-bottom: 80px;
+    height: 100vh; /* Розтягує секцію рівно на 100% висоти видимого екрана */
+    width: 100%;
+    position: relative;
+    background-image: url("images/banner.webp");
+    background-size: cover;        /* Масштабує картинку так, щоб вона повністю заповнила всю секцію */
+    background-position: center;   /* Центрує зображення (щоб Багз Банні та монітор були в полі зору) */
+    background-repeat: no-repeat;  /* Забороняє картинці дублюватися, якщо екран занадто великий */
+    min-height: 100vh; /* Гарантує, що секція буде на весь екран по висоті */
+    overflow: hidden;
+}
+
+.hero-container {
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Spacer займає ліву частину (наприклад, 45% ширини екрана) */
+.hero-spacer {
+    flex: 0 0 45%;
+}
+
+/* Права частина: Скляна картка для тексту (Glassmorphism) */
+.hero-content {
+    margin-right:  160px;
+    margin-top: 100px;
+    flex: 0 0 50%; /* Займає половину ширини екрана */
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 24px;
+    
+    /* Налаштування матового скла та легкого розмиття фону */
+    background: rgba(20, 20, 25, 0.01); /* Темна напівпрозора підкладка */
+    backdrop-filter: blur(16px);        /* Сам ефект блюру */
+    -webkit-backdrop-filter: blur(16px);
+    
+    /* Тонка неонова рамка, яка підкреслює форму картки */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Стилі тексту всередині скляної панелі */
+.hero-subtitle {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #00ccff; /* Неоновий блакитний */
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.accent-text {
+    color: #00ccff;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 28px;
+}
+
+/* Кнопки */
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background-color: #00ccff; /* Робимо головну кнопку теж неоновою, щоб вона "горіла" */
+    color: #0b0c10;
+}
+
+.btn-primary:hover {
+    background-color: #00b3e6;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Адаптивність для планшетів та телефонів */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .hero-spacer {
+        display: none; /* Ховаємо пустий блок на мобілках */
+    }
+    
+    .hero-content {
+        flex: 0 0 100%;
+        max-width: 90%;
+        padding: 30px 20px;
+        text-align: center;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+/* Основні стилі для секції "Скіли" */
+.skills-section {
+    position: relative; /* Критично для позиціонування матриці всередині */
+    padding: 50px 0;
+    background: #050507; /* Глибокий темний фон */
+    overflow: hidden;
+}
+
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+     /* Лягає на самий нижній шар */
+    opacity: 0.35; /* Робимо матрицю злегка прозорою, щоб вона не перебивала іконки скілів */
+    pointer-events: none; /* Щоб мишка ігнорувала канвас і ти міг клікати на іконки */
+}
+
+/* Контент піднімаємо вище над матрицею */
+.skills-section .container {
+    position: relative;
+    z-index: 2; /* Стає поверх матриці */
+}
+
+.skills-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    
+    /* Змушуємо блоки стояти зліва направо */
+    display: flex !important;
+    flex-direction: row !important; 
+    align-items: center;
+    justify-content: space-between; 
+    gap: 40px;
+}
+
+/* Стилі для картинки зайця (зліва) */
+.skills-card-container {
+    flex: 0 0 55%; 
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Пропорції для великого зайця (справа) */
+.skills-bunny-container {
+    flex: 0 0 35%; 
+    display: flex;
+    justify-content: flex-end;
+}
+
+.skills-bunny-img {
+    max-width: 100%;
+    height: auto;
+    /* Додаємо тонке неонове світіння навколо зайця */
+    filter: drop-shadow(0 0 10px rgba(0, 204, 255, 0.3));
+}
+
+/* Стилі для скляного прямокутника (справа) */
+
+/* Ефект скляної картки (Glassmorphism) */
+.glass-card {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.03); /* Напівпрозорий білий */
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px); /* Ефект розмиття фону */
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Додаємо легку синювату підсвітку ззаду */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 204, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+}
+
+.card-content {
+    position: relative; /* Щоб контент був поверх підсвітки */
+    z-index: 1;
+}
+
+.card-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #00ccff; /* Акцентний колір */
+    letter-spacing: 1px;
+    animation: neonPulse 2s infinite alternate;
+}
+
+
+/* Решітка іконок */
+.skills-icons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+/* Стилі для окремої іконки */
+.skill-icon {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    cursor: default;
+    /* Початкове світіння */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0);
+}
+
+/* Ховер на іконку (змінює колір та посилює світіння) */
+.skill-icon:hover {
+    transform: translateY(-5px);
+}
+
+/* HTML - Помаранчевий */
+.skill-icon.html:hover .skill-img {
+    transform: scale(1.2);
+    border-color: #e34f26;
+    box-shadow: 0 0 10px rgba(227, 79, 38, 0.8), 
+                0 0 20px rgba(227, 79, 38, 0.6);
+}
+
+/* CSS - Синій */
+.skill-icon.css:hover .skill-img {
+    transform: scale(1.2);
+    border-color: #214ce5;
+    box-shadow: 0 0 10px rgba(33, 76, 229, 0.8), 
+                0 0 20px rgba(33, 76, 229, 0.6);
+}
+
+/* JS - Жовтий */
+.skill-icon.js:hover .skill-img {
+    transform: scale(1.2);
+    border-color: #f7df1e;
+    box-shadow: 0 0 10px rgba(247, 223, 30, 0.8), 
+                0 0 20px rgba(247, 223, 30, 0.6);
+}
+
+/* Figma - Фіолетово-Рожевий */
+.skill-icon.figma:hover .skill-img {
+    transform: scale(1.2);
+    border-color: #a259ff;
+    box-shadow: 0 0 10px rgba(162, 89, 255, 0.8), 
+                0 0 20px rgba(162, 89, 255, 0.6);
+}
+
+.skill-img {
+    width: 100px;         /* Ідеальний розмір, щоб картинка не тулилася до країв рамки */
+    height: 100px;
+    object-fit: contain; /* Захищає картинку від розтягування чи деформації */
+    transition: transform 0.3s ease;
+    border-radius: 15px;
+}
+
+.logo, .nav-link, .btn, .btn-site, .btn-responsive, .info-item, .btn-submit {
+    cursor: url('image/Carrot-Hand.png'), auto !important;
+}
+
+.skills-icons-grid,
+.skill-icon,
+.skill-img {
+    cursor: url('image/carrot-pointer.png'), auto !important;
+}
+
+/* Ефектний ховер: при наведенні на квадрат картинка всередині трохи збільшується */
+.skill-icon:hover .skill-img {
+    transform: scale(1.1);
+}
+
+.expertise-text {
+    font-size: 16px;
+    text-align: center;
+    margin-top: 50px;
+    color: rgba(197, 198, 199, 0.6);
+}
+
+/* Адаптивність для планшетів та телефонів */
+@media (max-width: 992px) {
+    .skills-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .skills-bunny-container, .skills-card-container {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .skills-bunny-img {
+        max-width: 250px;
+    }
+}
+
+
+/* Стилізація секції проектів */
+.projects-section {
+    padding: 80px 0;
+    background: #050507;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.glitch-title {
+    text-align: center;
+    position: relative;
+    color: #00ccff; /* Твій основний фірмовий колір */
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    /* Залишаємо м'яке базове світіння, яке ми налаштовували раніше */
+    text-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
+    padding-bottom: 50px;
+    /* Запускаємо основне тремтіння */
+    animation: glitch-main 4s infinite;
+}
+
+/* Створюємо перший глітч-шар (червоний зсув) */
+.glitch-title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #050507; /* Має збігатися з фоном твоєї секції */
+    color: #ff0055; /* Червоний артефакт */
+    text-shadow: -2px 0 #ff0055;
+    clip: rect(0, 0, 0, 0); /* Спочатку ховаємо */
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+/* Створюємо другий глітч-шар (неоново-синій зсув) */
+.glitch-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 2px;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #050507; /* Має збігатися з фоном твоєї секції */
+    color: #00ffff; /* Яскравий ціан */
+    text-shadow: 2px 0 #00ffff, 0 0 10px rgba(0, 255, 255, 0.4);
+    clip: rect(0, 0, 0, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+
+/* Сітка для карток */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* Сама картка у стилі Glassmorphism */
+.project-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Ефекти ховеру на картки */
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+.animate-glow-lime:hover {
+    box-shadow: 0 15px 35px rgba(0, 255, 102, 0.15);
+    border-color: rgba(0, 255, 102, 0.3);
+}
+
+.animate-glow-gold:hover {
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.15);
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+/* Контейнер картинки сайту */
+.project-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+/* Теги технологій на картинці */
+.project-tags {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.project-tags span {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Інформація всередині картки */
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.project-info p {
+    color: #b3b3b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    height: 75px; /* Фіксуємо висоту опису, щоб кнопки були на одному рівні */
+    overflow: hidden;
+}
+
+/* Блок з кнопками */
+.project-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Загальні стилі для кнопок */
+.project-links a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Кнопка "Відкрити сайт" — мінімалістична */
+.btn-site {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-site:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Кнопки Адаптиву з неоновим бордером та підсвічуванням */
+.btn-responsive {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Лаймовий стиль для PULSE */
+.btn-responsive.lime {
+    color: #00ff66;
+    border: 1px solid rgba(0, 255, 102, 0.4);
+}
+
+.btn-responsive.lime:hover {
+    background: #00ff66;
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}
+
+/* Золотий стиль для AURA */
+.btn-responsive.gold {
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+.btn-responsive.gold:hover {
+    background: #ffd700;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+/* Стилізація секції контактів */
+.contact-section {
+    position: relative; /* Обов'язково */
+    padding: 100px 0;
+    background: #050507; /* Твій базовий темний колір */
+    overflow: hidden;
+}
+
+#flowfield-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Самий нижній шар */
+    opacity: 0.45; /* Регулюй яскравість ліній фону тут (0.45 = 45% яскравості) */
+    pointer-events: none; /* Щоб мишка клікала крізь анімацію на форму */
+}
+
+/* Контент піднімаємо вище */
+.contact-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.contact-subtitle {
+    text-align: center;
+    color: #b3b3b8;
+    max-width: 600px;
+    margin: -20px auto 60px auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Сітка: інформація + форма */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* Скляна картка зліва (Glassmorphism) */
+.info-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.info-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #fffdfd;
+}
+
+.info-card h3 span {
+    color: #00ccff; /* Твій фірмовий блакитний */
+    text-shadow: 0 0 10px rgba(0, 204, 255, 0.3);
+}
+
+.info-card p {
+    color: #b3b3b8;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* Елементи контактів */
+.info-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background: rgba(0, 204, 255, 0.05);
+    border-color: rgba(0, 204, 255, 0.3);
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.1);
+}
+
+.info-item .icon {
+    font-size: 1.3rem;
+}
+
+/* Форма зворотного зв'язку */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* Кастомні інпути з кібер-ефектом */
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    color: #fff;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    outline: none;
+    transition: all 0.3s ease;
+    resize: none;
+}
+
+/* Красивий літаючий placeholder (Label) */
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    font-size: 1.1rem;
+    color: #808086;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Ефект підняття тексту при фокусі або коли інпут заповнений */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    top: -20px;
+    font-size: 0.9rem;
+    color: #00ccff;
+    text-shadow: 0 0 8px rgba(0, 204, 255, 0.4);
+}
+
+/* Неонова лінія, що розширюється при фокусі */
+.input-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #00ccff;
+    box-shadow: 0 0 10px #00ccff;
+    transition: all 0.4s ease;
+}
+
+.input-group input:focus ~ .input-line,
+.input-group textarea:focus ~ .input-line {
+    width: 100%;
+}
+
+/* Футуристична кнопка відправки */
+.btn-submit {
+    position: relative;
+    background: transparent;
+    color: #00ccff;
+    border: 2px solid #00ccff;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.1);
+}
+
+.btn-submit span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-submit:hover {
+    color: #050507;
+    box-shadow: 0 0 25px rgba(0, 204, 255, 0.5);
+}
+
+/* Ефект заливки кнопки при наведенні */
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #00ccff;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.btn-submit:hover::before {
+    left: 0;
+}
+
+.scan-title {
+    position: relative;
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 30px;
+    
+    /* Базовий колір тексту — темніший блакитний, щоб лазер виділявся */
+    color: rgba(0, 204, 255, 0.2);
+    background: linear-gradient(90deg, #050507, #00ccff, #050507);
+    background-size: 80% 100%;
+    background-repeat: no-repeat;
+    
+    /* Магія: змушуємо градієнт відображатися ТІЛЬКИ всередині літер */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Додаємо загальне м'яке світіння навколо заголовка */
+    filter: drop-shadow(0 0 8px rgba(0, 204, 255, 0.3));
+    
+    /* Запуск лазерного сканування */
+    animation: laser-scan 3s linear infinite;
+}
+
+/* Footer Section */
+
+.footer-cyber {
+    background-color: #050505; /* Трохи темніше за основний фон */
+    padding: 40px 0;           /* Рівномірні відступи зверху і знизу */
+    border-top: 1px solid rgba(192, 255, 0, 0.1); /* Ледь помітна неонова лінія зверху */
+    text-align: center;
+    margin-top: 0;     /* На всякий випадок обнуляємо зовнішні */
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.copyright {
+    color: #666;               /* Сірий колір, щоб не відволікав */
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.footer-cyber .brand {
+    color:  #00ccff;            /* Ваш фірмовий неоновий колір */
+    font-weight: bold;
+}
+.footer-cyber .copyright {
+    margin-bottom: 0; /* Прибирає відступ самого тексту */
+    padding-bottom: 0;
+}
+
+.footer-cyber {
+    margin: 0;
+    padding: 40px 0; /* Контролюйте висоту тільки падінгами */
+    min-height: auto; /* Щоб він не розтягувався на весь екран */
+    display: block;
+}
+
+@keyframes laser-scan {
+    0% {
+        background-position: -500px 0;
+    }
+    100% {
+        background-position: 500px 0;
+    }
+}
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+/* Адаптивність для планшетів та мобільних */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .project-links {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================================
+   🔥 КІБЕР-АДАПТИВ ПІД МОБІЛЬНІ ПРИСТРОЇ (Планшети та Смартфони)
+   ========================================================================== */
+
+/* 1. СТИЛІ ДЛЯ ПЛАНШЕТІВ (Екрани менше 1024px) */
+@media (max-width: 1024px) {
+    /* Панель керування: дозволяємо елементам переноситися, якщо екран завузький */
+    .control-panel {
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    /* Наша сітка портфоліо переходить у режим 2 карток в ряд */
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+}
+
+/* 2. СТИЛІ ДЛЯ СМАРТФОНІВ (Екрани менше 768px) */
+@media (max-width: 768px) {
+    
+    /* --- Адаптація верхньої панелі --- */
+    .control-panel {
+        flex-direction: column; /* Вибудовуємо вибір проєкту та кнопки один під одним */
+        align-items: stretch;   /* Розтягуємо елементи на всю ширину */
+        text-align: center;
+    }
+
+    .project-selection {
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Група кнопок перемикання пристроїв (Full HD, Laptop, Tablet, Mobile) */
+    .device-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Стають красивою сіткою 2х2 */
+        gap: 8px;
+        width: 100%;
+    }
+
+    .device-buttons .btn {
+        width: 100%;
+        padding: 10px 5px;
+        font-size: 0.85rem; /* Трохи зменшуємо шрифт кнопок, щоб текст не вилазив */
+    }
+
+    /* --- Адаптація зони фрейму --- */
+    .preview-area {
+        padding: 10px;
+        height: calc(100vh - 180px); /* Збільшуємо запас під панель, щоб не з'являвся подвійний скрол */
+    }
+
+    /* --- Адаптація секції портфоліо Baks Banny --- */
+    .portfolio-baks {
+        padding: 50px 0;
+        scroll-margin-top: 140px; /* Оскільки шапка на мобілці стала вищою, збільшуємо відступ для плавної прокрутки */
+    }
+
+    .portfolio-baks .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* Картки стають суворо в один стовпчик */
+        padding: 0 15px;
+    }
+
+    /* Сама картка проєкту */
+    .project-card {
+        margin-bottom: 10px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .project-title {
+        font-size: 1.2rem;
+    }
+
+    .card-image-wrapper {
+        height: 150px; /* Зменшуємо висоту блоку з картинкою кролика, щоб користувачу було легше скролити */
+    }
+}
+
+/* 3. ДЛЯ УЛЬТРА-МАЛЕНЬКИХ ЕКРАНІВ (Смартфони менше 400px) */
+@media (max-width: 400px) {
+    .device-buttons {
+        grid-template-columns: 1fr; /* Кнопки стають в один ряд одна під одною */
+    }
+    
+    .portfolio-baks .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* Зменшуємо розмір шрифту заголовка для телефонів */
+    .glitch-title {
+        font-size: 32px !important; /* Зменшуємо з 56px до компактних 32px */
+        line-height: 1.2;
+        letter-spacing: 1px;
+        text-align: center;
+        width: 100%;
+        
+        /* Додатковий захист: якщо слово все одно буде задовгим, 
+           воно перенесеться на новий рядок, а не зламає екран */
+        word-wrap: break-word; 
+        overflow-wrap: break-word;
+    }
+
+}
+
+/* ==========================================================================
+   ⚙️ ПОВНИЙ ФІКС АДАПТИВНОСТІ КОНТАКТІВ ТА ШАПКИ ДЛЯ СМАРТФОНІВ
+   ========================================================================== */
+@media (max-width: 768px) {
+
+    /* --- 1. Рятуємо шапку сайту (Логотип + Меню) --- */
+    /* Заміни .header-container на клас свого контейнера в шапці, якщо він інший */
+    header .container, .header-container {
+        flex-direction: column !important; /* Вибудовуємо лого та лінки вертикально */
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 12px;
+        padding: 15px 10px !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Навігаційне меню */
+    .nav-menu, header nav { 
+        display: flex !important;
+        flex-wrap: wrap !important; /* Дозволяє кнопкам меню м'яко переноситися на новий рядок */
+        justify-content: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .nav-menu a, header nav a {
+        font-size: 0.85rem !important; /* Зменшуємо лінки, щоб поміщалися */
+        letter-spacing: 0.5px;
+    }
+
+
+    /* --- 2. Виправляємо картку контактів (Bynnux Brand Contacts) --- */
+    /* Заміни .contacts-card на свій клас картки, якщо необхідно */
+    .contacts-card, .info-box, .contact-container { 
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 20px 15px !important; /* Зменшуємо внутрішні паддінги, щоб дати більше місця контенту */
+        margin: 0 auto !important;
+    }
+
+    /* Елементи списку (Email, Telegram, GitHub) */
+    .info-item {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 12px 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        overflow: hidden; /* Захист від вилазивших елементів всередині */
+    }
+
+    /* Текст всередині кнопок контактів (щоб довгий емейл не ламав кнопку) */
+    .info-item .text, .info-item span {
+        font-size: 0.85rem !important; /* Трохи зменшуємо розмір шрифту емейлу на мобільних */
+        white-space: nowrap; /* Не даємо йому перестрибувати */
+        overflow: hidden;
+        text-overflow: ellipsis; /* Якщо емейл не поміститься на ультра-вузькому екрані, він елегантно скоротиться трикрапкою (...) */
+    }
+
+
+    /* --- 3. Виправляємо форму відправки (Send a message) --- */
+    /* Заміни .contact-form на клас своєї форми */
+    .contact-form, form {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 10px !important;
+    }
+
+    /* Поля вводу (input, textarea) */
+    .contact-form input, 
+    .contact-form textarea,
+    form input,
+    form textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important; /* Паддінги більше не розпирають ширину */
+        font-size: 0.95rem !important;
+    }
+
+    /* Кнопка відправки "SEND A MESSAGE" */
+    .contact-form .btn-submit, 
+    form button, 
+    .send-btn {
+        width: 100% !important; /* Розтягуємо кнопку на повну ширину картки */
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 14px 20px !important;
+        font-size: 0.9rem !important;
+        letter-spacing: 1px !important;
+
+    }    
+}
+
+/* ==========================================================================
+   🚀 ТОЧНИЙ КІБЕР-АДАПТИВ ПІД КЛАСИ ТВОГО САЙТУ (.hero-container)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+    /* 1. Скидаємо обмеження та відступи головної обгортки */
+    .hero-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        /* Робимо відступ зверху, щоб Bynnux-меню не налізало на текст */
+        padding: 50px 10px 40px 10px !important; 
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important; /* Елементи стають строго один під одним */
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* 2. Рятуємо саму скляну картку з текстом */
+    .hero-content {
+        /* Формуємо ширину на весь екран з відступами по 5-10px з кожного боку */
+        width: calc(100% - 15px) !important; 
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        
+        /* 🔥 КРИТИЧНО: повністю анулюємо десктопний марджин в 160px, який все ламав! */
+        margin: 0 auto !important; 
+        
+        /* Робимо акуратні внутрішні паддінги всередині скла */
+        padding: 30px 15px !important; 
+        
+        border-radius: 16px !important;
+        box-sizing: border-box !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        
+        /* Центруємо весь контент всередині картки */
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    /* 3. Оптимізуємо шрифти (щоб великі заголовки не розпирали блоки) */
+    .hero-content h1, 
+    .hero-content .hero-title {
+        font-size: 1.75rem !important; /* Ідеальний розмір під 320px */
+        line-height: 1.3 !important;
+        margin: 10px 0 15px 0 !important;
+        width: 100% !important;
+        word-wrap: break-word !important; /* Захист від розриву екрана */
+    }
+
+    .hero-content p, 
+    .hero-content .hero-desc {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 25px !important;
+        width: 100% !important;
+    }
+
+    /* 4. Перебудовуємо кнопки Let's Chat та View Portfolio вертикально */
+    /* Якщо у тебе є обгортка для кнопок, вкажи її клас замість .hero-buttons */
+    .hero-buttons, 
+    .hero-content .buttons-wrapper {
+        display: flex !important;
+        flex-direction: column !important; /* Ставимо кнопки одна під одну */
+        gap: 12px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Стилі для самих кнопок всередині hero */
+    .hero-content a.btn, 
+    .hero-content button {
+        width: 100% !important; /* Кожна кнопка займає всю ширину скла */
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 14px 20px !important;
+        font-size: 0.95rem !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+}
+
+@keyframes neonPulse {
+    0% {
+        /* Мінімальне світіння (стан спокою) */
+        color: #00ccff; /* Робимо сам текст білим, щоб ядро світилося */
+        text-shadow: 
+            /* Чітке біле ядро */
+            0 0 5px #00ccff,
+            /* Тонка блакитна обводка */
+            0 0 10px rgba(0, 204, 255, 0.6),
+            /* Легка початкова хмарка */
+            0 0 20px rgba(0, 204, 255, 0.4);
+    }
+    100% {
+        /* Максимальне світіння (стан вибуху "хмарки") */
+        color: #00ccff; /* Текст залишається білим ядрам */
+        text-shadow: 
+            /* Чітке біле ядро */
+            0 0 7px #00ccff,
+            /* Насичене блакитне ядро */
+            0 0 15px #00ccff,
+            /* ШАР 1 "ХМАРКИ": Об'єм і насиченість */
+            0 0 35px rgba(0, 204, 255, 0.9),
+            /* ШАР 2 "ХМАРКИ": Глибоке розмиття */
+            0 0 55px rgba(0, 204, 255, 0.7),
+            /* ШАР 3 "ХМАРКИ": Максимальне розсіювання (сама хмарка) */
+            0 0 85px rgba(0, 204, 255, 0.5);
+    }
+}
+
+/* Невелике випадкове посмикування самого тексту */
+@keyframes glitch-main {
+    0%, 95%, 100% { transform: skew(0deg); }
+    96% { transform: skew(-3deg); }
+    97% { transform: skew(4deg); }
+    98% { transform: skew(-1deg); }
+    99% { transform: skew(2deg); }
+}
+
+/* Нарізаємо та зміщуємо перший шар (::before) */
+@keyframes glitch-anim-1 {
+    0% { clip: rect(15px, 9999px, 66px, 0); transform: skew(0.3deg); }
+    10% { clip: rect(34px, 9999px, 55px, 0); transform: skew(-0.5deg); }
+    20% { clip: rect(81px, 9999px, 19px, 0); transform: skew(0.8deg); }
+    30% { clip: rect(43px, 9999px, 91px, 0); transform: skew(-0.2deg); }
+    40% { clip: rect(12px, 9999px, 33px, 0); transform: skew(0.5deg); }
+    50% { clip: rect(76px, 9999px, 12px, 0); transform: skew(-0.7deg); }
+    60% { clip: rect(25px, 9999px, 85px, 0); transform: skew(0.1deg); }
+    70% { clip: rect(90px, 9999px, 44px, 0); transform: skew(-0.4deg); }
+    80% { clip: rect(5px, 9999px, 60px, 0); transform: skew(0.6deg); }
+    90% { clip: rect(68px, 9999px, 22px, 0); transform: skew(-0.1deg); }
+    100% { clip: rect(41px, 9999px, 77px, 0); transform: skew(0.3deg); }
+}
+
+/* Нарізаємо та зміщуємо другий шар (::after) */
+@keyframes glitch-anim-2 {
+    0% { clip: rect(76px, 9999px, 11px, 0); transform: skew(-0.2deg); }
+    15% { clip: rect(22px, 9999px, 88px, 0); transform: skew(0.4deg); }
+    30% { clip: rect(54px, 9999px, 33px, 0); transform: skew(-0.6deg); }
+    45% { clip: rect(11px, 9999px, 65px, 0); transform: skew(0.1deg); }
+    60% { clip: rect(89px, 9999px, 42px, 0); transform: skew(-0.3deg); }
+    75% { clip: rect(31px, 9999px, 76px, 0); transform: skew(0.5deg); }
+    90% { clip: rect(63px, 9999px, 15px, 0); transform: skew(-0.1deg); }
+    100% { clip: rect(5px, 9999px, 95px, 0); transform: skew(0.2deg); }
+}
